@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 
 @Entity
@@ -23,28 +24,38 @@ public class Usuario {
     @Column(unique = true, name = "cpf")
     private String cpf;
 
-    @Column(name = "adm")
-    private  String adm;
+    @Column(name = "role")
+    private String role;
 
     @Column(name = "senha")
     private String senha;
 
-    @Column(name="")
-    private Byte foto;
+    @Lob
+    @Column(name="foto")
+    private byte[] foto;
 
+    @Column(name = "foto_mime_type")
+    private String fotoMimeType;
+
+    @Column(name = "email")
+    private String email;
+
+    @Column(name = "cargo")
+    private String cargo;
 
     protected Usuario (){
 
     }
 
-    public Usuario (String matricula, String nome, LocalDate dataNascimento, String cpf, String adm, String senha, Byte foto){
+    public Usuario (String matricula, String nome, LocalDate dataNascimento, String cpf, String role, String senha, byte[] foto, String fotoMimeType){
         this.matricula = matricula;
         this.nome = nome;
         this.dataNascimento = dataNascimento;
         this.cpf = cpf;
-        this.adm = adm;
+        this.role = role;
         this.senha = senha;
         this.foto = foto;
+        this.fotoMimeType = fotoMimeType;
     }
 
     public void setMatricula(String matricula) {
@@ -75,11 +86,11 @@ public class Usuario {
         this.cpf = cpf;
     }
 
-    public void setAdm(String adm) {
-        this.adm = adm;
+    public void setRole(String role) {
+        this.role = role;
     }
-    public String getAdm() {
-        return adm;
+    public String getRole() {
+        return role;
     }
 
     public String getSenha() {
@@ -89,11 +100,35 @@ public class Usuario {
         this.senha = senha;
     }
     
-    public void setFoto(Byte foto) {
+    public void setFoto(byte[] foto) {
         this.foto = foto;
     }
-    public Byte getFoto() {
+    public byte[] getFoto() {
         return foto;
     }
+
+    public String getFotoMimeType() {
+        return fotoMimeType;
+    }
+    public void setFotoMimeType(String fotoMimeType) {
+        this.fotoMimeType = fotoMimeType;
+    }
+
+    public String getCargo() {
+        return cargo;
+    }
+    public void setCargo(String cargo) {
+        this.cargo = cargo;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+
+    
 
 }

@@ -27,10 +27,18 @@ public class DenunciaController {
 
 
     @GetMapping("gestao-denuncias")
-    public String gestaoDenuncias(Model container) {
-
-        List <Denuncia> denuncias = new ArrayList<>();
+        public String gestaoDenuncias(@RequestParam(required = false) String protocolo, @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dataInicio, @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dataFim, @RequestParam(required = false) String situacao, @RequestParam(required = false) String nivelRisco, @RequestParam(required = false) String tipoOcorrencia, Model container) {List<Denuncia> denuncias;
+        if (protocolo != null && !protocolo.isBlank()){
+        denuncias = repoDenuncia.buscarListaProtocolo(protocolo);
+        } 
+        else if (dataInicio != null ||dataFim != null ||(situacao != null && !situacao.isBlank())|| (nivelRisco != null && !nivelRisco.isBlank()) || (tipoOcorrencia != null && !tipoOcorrencia.isBlank())){
+        LocalDateTime inicio = dataInicio != null ? dataInicio.atStartOfDay() : null;
+        LocalDateTime fim = dataFim != null ? dataFim.plusDays(1).atStartOfDay() : null;
+        denuncias = repoDenuncia.buscarPorFiltros(inicio, fim, situacao, nivelRisco, tipoOcorrencia);
+        }
+        else{
         denuncias = repoDenuncia.listarDenuncias();
+        }
 
         container.addAttribute("total", repoDenuncia.Count());
         container.addAttribute("analise", repoDenuncia.countAnalise());
@@ -38,9 +46,7 @@ public class DenunciaController {
         container.addAttribute("resolvida", repoDenuncia.countResolvidas());
         container.addAttribute("denuncias", denuncias);
         container.addAttribute("paginaAtual", "denuncias");
-
-        
-        return "desenvolvimento/pagina-gestao-denuncias.html";
+    return "denuncia/pagina-gestao-denuncias.html";
     }
 
 // salvando a denuncia
@@ -73,14 +79,9 @@ public class DenunciaController {
 
         model.addAttribute("protocolo", protocolo);
 
-        return "desenvolvimento/tela-protocolo.html";
+        return "denuncia/tela-protocolo.html";
     }
 
-
-    @GetMapping("desenvolvimento")
-    public String getMethodName() {
-        return "desenvolvimento/tela-protocolo.html";
-    }
     
 
     @GetMapping("denuncia/editar/{id}")
@@ -90,7 +91,7 @@ public class DenunciaController {
 
         container.addAttribute("denuncia", denuncia);
 
-        return "desenvolvimento/detalhes-denuncia.html";
+        return "denuncia/detalhes-denuncia.html";
     }
 
 
@@ -134,38 +135,6 @@ public class DenunciaController {
     
 
 
-    @PostMapping("pesquisa-filtro")
-    public String pesquisaFiltro(@RequestParam(required = false) String protocolo, @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)LocalDate dataInicio,@RequestParam(required = false)@DateTimeFormat(iso = DateTimeFormat.ISO.DATE)LocalDate dataFim,@RequestParam(required = false) String situacao,@RequestParam(required = false) String nivelRisco,@RequestParam(required = false) String tipoOcorrencia,RedirectAttributes visao) {
-
-        List<Denuncia> denuncias;
-
-        if (protocolo != null && !protocolo.isBlank()) {
-
-            denuncias = repoDenuncia.buscarListaProtocolo(protocolo);
-
-        } else {
-
-            LocalDateTime inicio = dataInicio != null
-                    ? dataInicio.atStartOfDay()
-                    : null;
-
-            LocalDateTime fim = dataFim != null
-                    ? dataFim.plusDays(1).atStartOfDay()
-                    : null;
-
-            denuncias = repoDenuncia.buscarPorFiltros(
-                    inicio,
-                    fim,
-                    situacao,
-                    nivelRisco,
-                    tipoOcorrencia
-            );
-        }
-
-        visao.addFlashAttribute("denuncias", denuncias);
-
-    return "redirect:/denuncias/filtrado";
-    }
     
 
     @GetMapping("denuncias/filtrado")
@@ -177,7 +146,7 @@ public class DenunciaController {
         container.addAttribute("resolvida", repoDenuncia.countResolvidas());
         container.addAttribute("paginaAtual", "denuncias");
 
-    return "desenvolvimento/pagina-gestao-denuncias.html";
+    return "denuncia/pagina-gestao-denuncias.html";
     }
     
 
