@@ -45,6 +45,13 @@ public String novaDenuncia(Model container) {
 
 @GetMapping("informacao-denuncia")
 public String informacoesDenuncia(Model container){
-    return"desenvolvimento/pagina-pesquisa-denuncia.html";
+    return"denuncia/pagina-pesquisa-denuncia.html";
 }
+
+
+@GetMapping("desenvolvimento")
+public String desenvolvimento() {
+    return "desenvolvimento/teste.html";
+}
+
 }
