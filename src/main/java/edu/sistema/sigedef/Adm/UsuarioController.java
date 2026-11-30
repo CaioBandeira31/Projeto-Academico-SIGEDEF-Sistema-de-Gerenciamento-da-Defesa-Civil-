@@ -18,7 +18,6 @@ import edu.sistema.sigedef.Validacoes.GeradorSenha;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.RequestBody;
 
 
 
@@ -36,7 +35,6 @@ public class UsuarioController  {
     public String postMethodName(@RequestParam String nome, @RequestParam LocalDate dataNascimento, @RequestParam String cpf, @RequestParam("role") String role, @RequestParam MultipartFile foto, RedirectAttributes visao, @RequestParam String cargo ) throws IOException {
 
         String matricula = geradorMatricula.gerarMatricula();
-
         Usuario usuario = new Usuario();
         String email;
         usuario.setMatricula(matricula);
@@ -78,11 +76,6 @@ public class UsuarioController  {
         }
 
     return ResponseEntity.ok().contentType(MediaType.parseMediaType(usuario.getFotoMimeType())).body(usuario.getFoto());
-    }
-
-    @GetMapping("cadastrar-usuario")
-    public String getMethodName() {
-        return "desenvolvimento/teste.html";
     }
     
     @GetMapping("excluir/usuario/{matricula}")
