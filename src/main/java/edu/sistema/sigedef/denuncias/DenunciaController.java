@@ -9,6 +9,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,6 +17,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import edu.sistema.sigedef.Adm.Usuario;
+import edu.sistema.sigedef.Adm.UsuarioRepository;
 import edu.sistema.sigedef.classesProprias.GeradorRelatorio;
 
 import org.springframework.web.bind.annotation.PostMapping;
@@ -37,6 +40,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 public class DenunciaController {
     @Autowired
     DenunciaRepository repoDenuncia;
+
+    @Autowired
+    UsuarioRepository repoUsuario;
 
 
     @GetMapping("gestao-denuncias")
@@ -98,9 +104,19 @@ public class DenunciaController {
     
 
     @GetMapping("denuncia/editar/{id}")
-    public String detalhesDenuncia(@PathVariable("id") int id, Model container) {
+    public String detalhesDenuncia(@PathVariable("id") int id, Model container, Authentication Auth) {
 
         Denuncia denuncia = repoDenuncia.buscarUma(id);
+
+        String matricula = Auth.getName();
+
+        Usuario agente = repoUsuario.buscarUm(matricula);
+
+        if (agente == null) {
+            throw new RuntimeException("Agente não encontrado.");
+        }
+
+        denuncia.setAgente(agente);
 
         container.addAttribute("denuncia", denuncia);
 
@@ -109,8 +125,8 @@ public class DenunciaController {
 
 
     @PostMapping("denuncia/salvar")
-    public String postMethodName(@RequestParam int id, @RequestParam(required = false) String nivel_risco, @RequestParam(required = false) String situacao) {
-        
+    public String postMethodName(@RequestParam int id, @RequestParam(required = false) String nivel_risco, @RequestParam(required = false) String situacao, Authentication Auth) {
+        String agente = "";
         Denuncia denuncia = repoDenuncia.buscarUma(id);
 
         if (situacao == null) {
@@ -119,8 +135,14 @@ public class DenunciaController {
         if(nivel_risco == null){
             nivel_risco = denuncia.getNivel_risco();
         }
+        if(denuncia.getAgente() == null){
+            agente = Auth.getName();
+        }
+        if(denuncia.getAgente() != null){
+            agente = denuncia.getAgente().getMatricula();
+        }
 
-        repoDenuncia.editandoDenuncia(id, nivel_risco, situacao);
+        repoDenuncia.editandoDenuncia(id, nivel_risco, situacao, agente);
 
         return "redirect:/gestao-denuncias";
     }

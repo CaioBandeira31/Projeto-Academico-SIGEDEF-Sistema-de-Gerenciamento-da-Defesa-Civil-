@@ -47,12 +47,12 @@ public class UsuarioController  {
         usuario.setNome(nome);
         usuario.setDataNascimento(dataNascimento);
         usuario.setCpf(cpf);
-        if (role == "AGENTE") {
+        if (role.equals("AGENT")) {
             usuario.setRole(UsuarioRole.AGENT);
         }else{
             usuario.setRole(UsuarioRole.ADMIN);
         }
-        usuario.setSenha(passwordEncoder.encode(geradorSenha.gerarSenha()));
+        usuario.setSenha(passwordEncoder.encode(matricula));
         email = matricula+"@sigedef.gov.br";
         usuario.setEmail(email);
         usuario.setCargo(cargo);

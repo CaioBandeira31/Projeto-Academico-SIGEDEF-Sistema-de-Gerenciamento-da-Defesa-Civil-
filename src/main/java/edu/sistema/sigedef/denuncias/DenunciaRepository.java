@@ -109,11 +109,12 @@ public class DenunciaRepository {
 
 
     @Transactional
-    public void editandoDenuncia(int id, String nivel_risco, String situacao){
-        Query query = em.createNativeQuery("update denuncias set nivel_risco = :nivel_risco, situacao = :situacao where id = :id");
+    public void editandoDenuncia(int id, String nivel_risco, String situacao, String agente){
+        Query query = em.createNativeQuery("update denuncias set nivel_risco = :nivel_risco, situacao = :situacao, agente_matricula = :agente  where id = :id");
         query.setParameter("id", id);
         query.setParameter("nivel_risco", nivel_risco);
         query.setParameter("situacao", situacao);
+        query.setParameter("agente", agente);
         query.executeUpdate();
     }
 

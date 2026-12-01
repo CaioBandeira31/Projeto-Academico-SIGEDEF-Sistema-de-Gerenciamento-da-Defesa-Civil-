@@ -26,7 +26,7 @@
         <div class="caixa-inicial">
             <div class="caixa-principal-alerta">
                 <div id="caixa-botao-criar-alerta">
-                        <a th:href="@{excluir-alertas}"><button type="button" id="botao-criar-alerta" th:href="@{excluir-alertas}">EXCLUIR HISTÓRICO</button></a>
+                        <a sec:authorize="hasRole('ADMIN')" th:href="@{excluir-alertas}"><button type="button" id="botao-criar-alerta" th:href="@{excluir-alertas}">EXCLUIR HISTÓRICO</button></a>
                         <button type="button" id="botao-criar-alerta" onclick="novoAlerta()" >NOVO ALERTA</button>
                     </div>
                 <div class="caixa-superior-titulo">

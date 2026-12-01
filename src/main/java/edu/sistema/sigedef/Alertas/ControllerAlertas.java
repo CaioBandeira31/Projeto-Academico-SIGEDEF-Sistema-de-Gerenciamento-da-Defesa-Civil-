@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -45,9 +46,9 @@ public class ControllerAlertas {
 
     // ENVIANDO PARA OS TELEFONE CADASTRADOS E SALVANDO OS ALERTAS NO HISTORICO
     @PostMapping("novo-alerta")
-    public String postMethodName(@RequestParam String titulo, @RequestParam String mensagem) {
+    public String postMethodName(@RequestParam String titulo, @RequestParam String mensagem, Authentication authentication) {
         
-        Usuario agente = repoUsuario.buscarUm("3044408");
+        Usuario agente = repoUsuario.buscarUm(authentication.getName());
 
         Alerta alerta = new Alerta(titulo, mensagem, agente);
 
