@@ -18,6 +18,18 @@ function cancelarAlerta() {
 // /////////////////////////////////////////////////
 
 
+document.addEventListener("DOMContentLoaded", function () {
+
+    const erroCpf = /*[[${erroCpf}]]*/ null;
+
+    if (erroCpf) {
+        novoUsuario();
+        alert(erroCpf);
+    }
+
+});
+
+
 function novoUsuario() {
     document.getElementById("caixa-principal-add-usuario").style.display = "flex";
     document.getElementsByClassName("form-overlay")[0].style.display = "flex";
@@ -26,4 +38,12 @@ function novoUsuario() {
 function cancelarUsuario() {
     document.getElementById("caixa-principal-add-usuario").style.display = "none";
     document.getElementsByClassName("form-overlay")[0].style.display = "none";
+}
+
+function gerarPdf() {
+    document.getElementsByClassName("popup-pai")[0].style.display = "flex";
+}
+
+function cancelarPdf() {
+    document.getElementsByClassName("popup-pai")[0].style.display = "none";
 }

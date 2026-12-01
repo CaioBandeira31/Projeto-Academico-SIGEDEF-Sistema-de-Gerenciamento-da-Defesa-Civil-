@@ -19,11 +19,13 @@ public class AdmController {
     @GetMapping("dashboard")
     public String paginaDashboard(@RequestParam(required = false) String pesquisa, Model model) {
         List<Usuario> usuarios;
+
         if (pesquisa != null && !pesquisa.trim().isEmpty()) {
         usuarios = repoUsuario.pesquisarUsuario(pesquisa);
         } else {
         usuarios = repoUsuario.listarUsuarios();
         }
+        
         model.addAttribute("usuarios", usuarios);
         model.addAttribute("paginaAtual", "dashboard");
         model.addAttribute("pesquisa", pesquisa);

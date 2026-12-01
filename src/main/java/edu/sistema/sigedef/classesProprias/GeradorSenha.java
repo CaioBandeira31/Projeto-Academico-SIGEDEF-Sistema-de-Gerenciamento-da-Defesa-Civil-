@@ -1,4 +1,4 @@
-package edu.sistema.sigedef.Validacoes;
+package edu.sistema.sigedef.classesProprias;
 
 import java.security.SecureRandom;
 

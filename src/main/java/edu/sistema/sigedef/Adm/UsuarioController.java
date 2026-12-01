@@ -4,8 +4,10 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
+import org.aspectj.weaver.loadtime.Agent;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -13,8 +15,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import edu.sistema.sigedef.Validacoes.GeradorMatricula;
-import edu.sistema.sigedef.Validacoes.GeradorSenha;
+import edu.sistema.sigedef.classesProprias.GeradorMatricula;
+import edu.sistema.sigedef.classesProprias.GeradorSenha;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.http.MediaType;
@@ -24,6 +27,9 @@ import org.springframework.http.MediaType;
 @Controller
 public class UsuarioController  {
     
+    @Autowired 
+    PasswordEncoder passwordEncoder;
+
     @Autowired
     UsuarioRepository repoUsuario;
     @Autowired
@@ -32,8 +38,8 @@ public class UsuarioController  {
     GeradorSenha geradorSenha;
 
     @PostMapping("cadastrar-usuario")
-    public String postMethodName(@RequestParam String nome, @RequestParam LocalDate dataNascimento, @RequestParam String cpf, @RequestParam("role") UsuarioRole role, @RequestParam MultipartFile foto, RedirectAttributes visao, @RequestParam String cargo ) throws IOException {
-
+    public String postMethodName(@RequestParam String nome, @RequestParam LocalDate dataNascimento, @RequestParam String cpf, @RequestParam("role") String role, @RequestParam MultipartFile foto, RedirectAttributes visao, @RequestParam String cargo ) throws IOException {
+        
         String matricula = geradorMatricula.gerarMatricula();
         Usuario usuario = new Usuario();
         String email;
@@ -41,8 +47,12 @@ public class UsuarioController  {
         usuario.setNome(nome);
         usuario.setDataNascimento(dataNascimento);
         usuario.setCpf(cpf);
-        usuario.setRole(role);
-        usuario.setSenha(geradorSenha.gerarSenha());
+        if (role == "AGENTE") {
+            usuario.setRole(UsuarioRole.AGENT);
+        }else{
+            usuario.setRole(UsuarioRole.ADMIN);
+        }
+        usuario.setSenha(passwordEncoder.encode(geradorSenha.gerarSenha()));
         email = matricula+"@sigedef.gov.br";
         usuario.setEmail(email);
         usuario.setCargo(cargo);
@@ -55,7 +65,7 @@ public class UsuarioController  {
             "erroCpf", "Este CPF já está cadastrado."
         );
 
-        return "redirect:/cadastrar-usuario";
+        return "redirect:/dashboard";
         }
 
 
