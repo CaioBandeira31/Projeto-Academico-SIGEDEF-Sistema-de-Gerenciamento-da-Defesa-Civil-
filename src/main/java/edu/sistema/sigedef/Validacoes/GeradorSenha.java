@@ -2,9 +2,6 @@ package edu.sistema.sigedef.Validacoes;
 
 import java.security.SecureRandom;
 
-import org.springframework.stereotype.Component;
-
-@Component 
 public class GeradorSenha {
 
     public String gerarSenha() {

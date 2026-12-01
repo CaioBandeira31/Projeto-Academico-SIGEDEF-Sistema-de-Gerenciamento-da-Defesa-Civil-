@@ -10,16 +10,7 @@
 </head>
 <body>
     
-    <div sec:authorize="hasRole('ANONYMOUS')">
-        <header th:replace="~{fragments/cabecalho :: cabecalho-usuario}"></header>
-    </div>
-    <div sec:authorize="hasRole('ADMIN')">
-        <header th:replace="~{fragments/cabecalho :: cabecalho-adm}"></header>
-    </div>
-    <div sec:authorize="hasRole('AGENT')">
-        <header th:replace="~{fragments/cabecalho :: cabecalho-agente}"></header>
-    </div>
-    
+    <header th:replace="~{fragments/cabecalho :: cabecalho-usuario}"></header>
     <main class="faq-container">
         <h1>Perguntas Frequentes</h1>
         <p class="subtitulo">
@@ -53,6 +44,7 @@
             Os alertas oficiais de emergência são transmitidos via SMS (cadastrando seu CEP gratuitamente enviando mensagem para o número 40199), e sirenes físicas localizadas em zonas de alto risco e canais oficiais digitais.
         </p>
     </main>
+
     <footer th:replace="~{fragments/rodape :: rodape-padrao}"></footer>
 </body>
 </html>

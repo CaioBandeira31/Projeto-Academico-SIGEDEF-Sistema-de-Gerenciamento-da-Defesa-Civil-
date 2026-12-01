@@ -21,7 +21,6 @@
     font-size: 14px;
 }
 
-
 /* Painel dos usuários */
 .painel {
     background-color: white;
@@ -59,56 +58,18 @@
 
 /* Cada usuário */
 .usuario {
-    /* border: solid 1px red; */
     display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 19px 20px;
     border-bottom: 1px solid #cedbeb;
-    padding: 10px;
-    justify-content: space-between;
-    align-items: center;
-    align-items: center;
 }
 
-.nome-role{
-    margin-left: 5px;
-    display: flex;
-    /* border: solid 1px red; */
-    align-items: center;
-    height: 30px;
-    width: 450px;
-    justify-content: space-between;
-    padding-right: 25px;
-}
-
-.nome{
-    margin-right: 5px;
-}
-
-.cargo-email{
-    /* border: solid 1px red; */
-    display: flex;
-    justify-content: space-between;
-    width: 350px;
-    max-width: 400px;
-    height: 30px;
-}
-
-.botao{
-    justify-self: end;
-    align-self: center;
-}
-
-.cara{
-    display: flex;
-    align-items: center;
-    /* border: solid 1px red; */
-    width: 900px;
-}
-
-.foto-perfil {
-    width: 60px;
-    height: 60px;
+.avatar {
+    width: 48px;
+    height: 48px;
     background-color: #e4eaf2;
-    border-radius: 10%;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -135,20 +96,6 @@
     padding: 4px 8px;
     border-radius: 4px;
     font-size: 10px;
-    height: 20px;
-    text-align: center;
-    margin-right: 40px;
-}
-
-.agente{
-    background-color: #e6f4ea;
-    color: #2e7d32;;
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-size: 10px;
-    height: 20px;
-    text-align: center;
-    margin-right: 40px;
 }
 
 /* .ativo {
@@ -158,9 +105,6 @@
     border-radius: 4px;
     font-size: 10px;
 } */
-
-
-
 
 .ações {
     display: flex;

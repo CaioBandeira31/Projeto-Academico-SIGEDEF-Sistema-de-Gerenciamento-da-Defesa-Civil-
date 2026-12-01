@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,15 +11,7 @@
     
 </head>
 <body>
-    <div sec:authorize="hasRole('ANONYMOUS')">
-        <header th:replace="~{fragments/cabecalho :: cabecalho-usuario}"></header>
-    </div>
-    <div sec:authorize="hasRole('ADMIN')">
-        <header th:replace="~{fragments/cabecalho :: cabecalho-adm}"></header>
-    </div>
-    <div sec:authorize="hasRole('AGENT')">
-        <header th:replace="~{fragments/cabecalho :: cabecalho-agente}"></header>
-    </div>
+    <header th:replace="~{fragments/cabecalho :: cabecalho-usuario}"></header>
 
     <div id="caixa-principal">
         <h2 id="titulo-cadastro">cadastro de telefone</h2>
