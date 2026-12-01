@@ -13,7 +13,13 @@
 </head>
 <body>
     <div th:replace="~{fragments/formularios :: formulario-alerta}"></div>
-    <header th:replace="~{fragments/cabecalho :: cabecalho-agente}"></header>
+
+    <div sec:authorize="hasRole('AGENT')">
+        <header th:replace="~{fragments/cabecalho :: cabecalho-agente}"></header>
+    </div>
+    <div sec:authorize="hasRole('ADMIN')">
+        <header th:replace="~{fragments/cabecalho :: cabecalho-adm}"></header>
+    </div>
     
     <main>
         

@@ -1,16 +1,27 @@
 package edu.sistema.sigedef.Adm;
 
 import java.time.LocalDate;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 
+// O SpringSecurity exige que a classe de usuario seja implementada da UserDetails
+// Consequentemente haverá métodos obrigatórios
 @Entity
 @Table(name="usuario")
-public class Usuario {
+public class Usuario implements  UserDetails {
 
     @Id
     private String matricula;
@@ -24,8 +35,9 @@ public class Usuario {
     @Column(unique = true, name = "cpf")
     private String cpf;
 
-    @Column(name = "role")
-    private String role;
+    @Column(name = "papel")
+    @Enumerated(EnumType.STRING)
+    private  UsuarioRole role = UsuarioRole.USER;
 
     @Column(name = "senha")
     private String senha;
@@ -47,7 +59,7 @@ public class Usuario {
 
     }
 
-    public Usuario (String matricula, String nome, LocalDate dataNascimento, String cpf, String role, String senha, byte[] foto, String fotoMimeType){
+    public Usuario (String matricula, String nome, LocalDate dataNascimento, String cpf, UsuarioRole role, String senha, byte[] foto, String fotoMimeType){
         this.matricula = matricula;
         this.nome = nome;
         this.dataNascimento = dataNascimento;
@@ -86,12 +98,10 @@ public class Usuario {
         this.cpf = cpf;
     }
 
-    public void setRole(String role) {
+    public void setRole(UsuarioRole role) {
         this.role = role;
     }
-    public String getRole() {
-        return role;
-    }
+    public UsuarioRole getRole() {
 
     public String getSenha() {
         return senha;
@@ -100,35 +110,47 @@ public class Usuario {
         this.senha = senha;
     }
     
-    public void setFoto(byte[] foto) {
-        this.foto = foto;
-    }
-    public byte[] getFoto() {
-        return foto;
-    }
+    // MÉTODOS DA IMPLEMENTAÇÃO
 
-    public String getFotoMimeType() {
-        return fotoMimeType;
+    // ESSE MÉTODO QUE REALIZA OS PAPÉIS
+    @Override 
+    public Collection< ? extends GrantedAuthority> getAuthorities() {
+        if (this.role == UsuarioRole.ADMIN) {
+            return List.of(new SimpleGrantedAuthority("ROLE_ADMIN"));
+        } else {
+            return List.of(new SimpleGrantedAuthority("ROLE_AGENT"));
+        }
     }
-    public void setFotoMimeType(String fotoMimeType) {
-        this.fotoMimeType = fotoMimeType;
-    }
-
-    public String getCargo() {
-        return cargo;
-    }
-    public void setCargo(String cargo) {
-        this.cargo = cargo;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-
     
+    @Override
+    public String getUsername() {
+        return matricula;
+    }
+
+    @Override
+    public String getPassword() {
+        return senha;
+    }
+
+    @Override 
+    public boolean isAccountNonExpired() {
+        return true;
+    }
+
+    @Override 
+    public boolean isAccountNonLocked() {
+        return true;
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
+
+    @Override 
+    public boolean isEnabled() {
+        return true;
+    }
+
 
 }

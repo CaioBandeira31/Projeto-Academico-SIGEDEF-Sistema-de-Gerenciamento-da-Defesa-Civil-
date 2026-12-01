@@ -8,14 +8,23 @@
   <link rel="stylesheet" th:href="@{/css/style.css}">
   <link rel="stylesheet" th:href="@{/css/pagina-inicio.css}">
 
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=mail,call" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=account_circle,mail,call,photo_camera" />
 
   
 
 </head>
 <body>
 
-  <header th:replace="~{fragments/cabecalho :: cabecalho-usuario}"></header>
+  <div sec:authorize="hasRole('USER')">
+        <header th:replace="~{fragments/cabecalho :: cabecalho-usuario}"></header>
+    </div>
+    <div sec:authorize="hasRole('ADMIN')">
+        <header th:replace="~{fragments/cabecalho :: cabecalho-adm}"></header>
+    </div>
+    <div sec:authorize="hasRole('AGENT')">
+        <header th:replace="~{fragments/cabecalho :: cabecalho-agente}"></header>
+    </div>
+    
   <script th:src="@{/js/gif.js}" lang="javaScript"></script>
   <main>
     <div id="caixa-principal">
