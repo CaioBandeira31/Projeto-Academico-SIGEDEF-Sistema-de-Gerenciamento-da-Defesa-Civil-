@@ -37,7 +37,7 @@ public class Usuario implements  UserDetails {
 
     @Column(name = "papel")
     @Enumerated(EnumType.STRING)
-    private  UsuarioRole role = UsuarioRole.USER;
+    private  UsuarioRole role;
 
     @Column(name = "senha")
     private String senha;
@@ -102,6 +102,32 @@ public class Usuario implements  UserDetails {
         this.role = role;
     }
     public UsuarioRole getRole() {
+     return role;
+    }
+    public String getCargo() {
+      return cargo;
+    }
+    public String getEmail() {
+      return email;
+    }
+    public byte[] getFoto() {
+      return foto;
+    }
+    public String getFotoMimeType() {
+      return fotoMimeType;
+    }
+    public void setCargo(String cargo) {
+      this.cargo = cargo;
+    }
+    public void setEmail(String email) {
+      this.email = email;
+    }
+    public void setFoto(byte[] foto) {
+      this.foto = foto;
+    }
+    public void setFotoMimeType(String fotoMimeType) {
+      this.fotoMimeType = fotoMimeType;
+    }
 
     public String getSenha() {
         return senha;
@@ -117,8 +143,10 @@ public class Usuario implements  UserDetails {
     public Collection< ? extends GrantedAuthority> getAuthorities() {
         if (this.role == UsuarioRole.ADMIN) {
             return List.of(new SimpleGrantedAuthority("ROLE_ADMIN"));
-        } else {
+        } else if (this.role == UsuarioRole.AGENT) {
             return List.of(new SimpleGrantedAuthority("ROLE_AGENT"));
+        } else {
+            return List.of(new SimpleGrantedAuthority("ROLE_ANONYMOUS"));
         }
     }
     

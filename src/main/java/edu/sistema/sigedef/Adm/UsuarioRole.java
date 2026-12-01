@@ -2,8 +2,8 @@ package edu.sistema.sigedef.Adm;
 
 public enum UsuarioRole {
   ADMIN("admin"),
-  AGENT("agente"),
-  USER("usuario");
+  AGENT("agente");
+
 
   private String role;
 
