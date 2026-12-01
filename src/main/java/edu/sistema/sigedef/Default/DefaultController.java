@@ -9,11 +9,13 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 
 
+
 @Controller
 public class DefaultController {
 
-@Autowired 
-private PasswordEncoder passwordEncoder;
+    @Autowired 
+    private PasswordEncoder passwordEncoder;
+
 
 // pagina de faq
 @GetMapping("faq")
@@ -21,17 +23,10 @@ public String paginaFaq() {
     return "default/faq.html";
 }
 
-// pagina de login
-// AGORA DEVERÁ SER USADO UMA CLASSE CONTROLLER ESPECÍFICA PARA O LOGIN
-// @GetMapping("login")
-// public String paginaLogin(Model model) {
-//     model.addAttribute("paginaAtual", "login");
-//     return "default/pagina-login.html";
-// }
-
 // pagina inicial
 @GetMapping("/")
 public String paginaInicial(Model model) {
+
 
     model.addAttribute("paginaAtual", "/");
     return "default/pagina-inicio.html";

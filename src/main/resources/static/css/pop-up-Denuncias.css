@@ -1,0 +1,141 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+
+.popup-pai{
+  position: fixed;
+  justify-content: center;
+  align-items: center;
+  display: none;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+
+}
+
+.cx-filho{
+    /* border: solid 1px red; */
+    background-color: white;
+    width: 600px;
+    padding: 38px 39px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.cx-filho h2 {
+    color: #102c55;
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.detalhe {
+    width: 105px;
+    height: 3px;
+    background: linear-gradient(
+        to right,
+        #3159c9 38%,
+        #f04444 38%,
+        #f04444 60%,
+        #3159c9 60%
+    );
+    margin: 0 auto 24px;
+}
+
+.descricao {
+    text-align: center;
+    color: #53647c;
+    font-size: 14px;
+    line-height: 18px;
+    margin-bottom: 17px;
+}
+
+.datas {
+    display: flex;
+    justify-content: space-between;
+    /* border: solid 1px red; */
+    width: 350px;
+    justify-self: center;
+    margin-bottom: 20px;
+}
+
+.campo {
+    /* border: solid 1px red; */
+    width: 180px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+
+.input-data{
+    width: 150px;
+}
+
+.campo label {
+    color: #17233a;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+
+.campo input {
+    width: 100%;
+    height: 48px;
+    padding: 10px 13px;
+    border: 1px solid #cbd6e5;
+    border-radius: 8px;
+    color: #53647c;
+    font-size: 14px;
+    outline: none;
+}
+
+.gerar {
+    width: 100%;
+    height: 49px;
+    background-color: #102c55;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+
+.fechar {
+    width: 100%;
+    height: 44px;
+    background-color: white;
+    color: #53647c;
+    border: 1px solid #cbd6e5;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.gerar:hover {
+    background-color: #1b4176;
+}
+
+.fechar:hover {
+    background-color: #f1f4f8;
+}
+    .fundo {
+        padding: 30px 15px;
+        align-items: center;
+    }
+
+    .popup {
+        width: 100%;
+        padding: 30px 20px;
+    }
+

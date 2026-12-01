@@ -190,3 +190,11 @@ select{
     font-weight: bold;
     margin-top: 15px;
 }
+
+.popup-pdf {
+    background-color: white;
+    width: 530px;
+    padding: 38px 39px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}

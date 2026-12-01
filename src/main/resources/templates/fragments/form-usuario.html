@@ -11,17 +11,20 @@
         <p id="subtitulo-cadastro">Preencha os dados para liberar o acesso ao sistema</p>
     </div>
     <div id="caixa-form-cadastro">
-      <form  th:action="@{/cadastro}" th:method="post" id="form-usuario">
+      <form  th:action="@{/cadastrar-usuario}" th:method="post" id="form-usuario" enctype="multipart/form-data">
         <label for="nome">Nome completo</label>
-        <input type="text" id="nome" required>
+        <input type="text" th:name="nome" id="nome" required>
         <div id="caixa-dois-inputs-usuario">
           <div id="caixa-um-usuario">
             <label for="cpf">CPF</label>
-            <input type="text" id="cpf" required>
+            <input type="text" th:name="cpf" id="cpf" required>
+            <div th:if="${erroCpf}" class="mensagem-erro">
+              <span th:text="${erroCpf}"></span>
+            </div>
           </div>
           <div id="caixa-dois-usuario">
             <label for="dtnasc">Data de nascimento</label>
-            <input type="date" id="dtnasc" required>
+            <input type="date" th:name="dataNascimento" id="dtnasc" required>
           </div>
         </div>
         <div id="caixa-foto-usuario">
@@ -31,7 +34,27 @@
             <p id="texto-foto-usuario">JPG ou PNG | máximo de 15MB</p>
           </div>
           <label for="file" id="label-file">selecionar</label>
-          <input type="file" id="file" class="esconder-botao-file" required>
+          <input type="file" id="file" th:name="foto" class="esconder-botao-file" required>
+        </div>
+        <div class="select-cx">
+          <div class="select-cx-filho">
+            <label for="cargo">Cargo</label>
+            <select class="select-filtro" id="cargo" th:name="cargo" required>
+                <option value="" disabled hidden selected>Selecione um cargo</option>
+                <option value="Agente de Campo">Agente de Campo</option>
+                <option value="Agente Administrativo">Agente Administrativo</option>
+                <option value="Supervisor">Supervisor</option>
+                <option value="Gerente Geral">Gerente Geral</option>
+            </select>
+          </div>
+          <div class="select-cx-filho">
+            <label for="role">Tipo de Usuario</label>
+            <select class="select-filtro" id="role" th:name="role" required>
+                <option value="" disabled hidden selected>Selecione um Tipo</option>
+                <option value="AGENTE">Admin</option>
+                <option value="ADMIN">Agente</option>
+            </select>
+          </div>
         </div>
         <div id="caixa-botao-usuario">
           <button type="button" id="botao-cancelar-usuario" onclick="cancelarUsuario()">cancelar</button>
