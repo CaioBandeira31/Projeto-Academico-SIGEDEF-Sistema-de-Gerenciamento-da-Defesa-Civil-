@@ -26,7 +26,7 @@ public String paginaFaq() {
 // pagina inicial
 @GetMapping("/")
 public String paginaInicial(Model model) {
-
+    System.out.println(passwordEncoder.encode("12345"));
 
     model.addAttribute("paginaAtual", "/");
     return "default/pagina-inicio.html";
