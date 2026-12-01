@@ -21,12 +21,12 @@ public class WebSecurityConfig {
         authorize.requestMatchers("/denuncia", "/css/**", "/imagens/**", "/js/**").permitAll();
         authorize.requestMatchers("/previsao-de-tempo", "/css/**", "/imagens/**", "/js/**").permitAll();
         authorize.requestMatchers("/teste").permitAll();
-        authorize.requestMatchers("/dashboard", "/css/**", "/imagens/**" ,"/js/**").hasRole("ADMIN");
-        authorize.requestMatchers("/atualizando-cidade", "/css/**", "/imagens/**", "/js/**").hasRole("ADMIN");
-        authorize.requestMatchers("/alertas",  "/css/**", "/imagens/**" ,"/js/**").hasAnyRole("ADMIN", "AGENT");
-        authorize.requestMatchers("/novo-alerta",  "/css/**", "/imagens/**" ,"/js/**").hasAnyRole("ADMIN", "AGENT");
-        authorize.requestMatchers("/excluir-alertas",  "/css/**", "/imagens/**" ,"/js/**").hasAllRoles("ADMIN", "AGENT");
-        authorize.anyRequest().authenticated();
+        authorize.requestMatchers("/dashboard","/css/**", "/imagens/**", "/js/**").permitAll();
+        authorize.requestMatchers("/atualizando-cidade", "/css/**", "/imagens/**", "/js/**").permitAll();
+        authorize.requestMatchers("/alertas",  "/css/**", "/imagens/**" ,"/js/**").permitAll();
+        authorize.requestMatchers("/novo-alerta",  "/css/**", "/imagens/**" ,"/js/**").permitAll();
+        authorize.requestMatchers("/excluir-alertas",  "/css/**", "/imagens/**" ,"/js/**").permitAll();
+        authorize.anyRequest().permitAll();
       })
 
       .formLogin(form -> form.loginPage("/login").permitAll()

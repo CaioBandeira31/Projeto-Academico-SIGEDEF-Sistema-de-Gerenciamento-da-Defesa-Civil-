@@ -18,3 +18,32 @@
         </form>
     </div>
 </div>
+
+
+<!-- pop up pdf gerar -->
+<div class="popup-pai" th:fragment="gerar-pdf">
+
+    <div class="cx-filho">
+        <h2>SELECIONAR PERÍODO</h2>
+        <div class="detalhe"></div>
+        <p class="descricao">
+            Selecione o intervalo de datas para consolidar os registros
+            e gerar o relatório oficial formatado.
+        </p>
+        <form th:action="@{/denuncias/exportar-pdf}">
+            <div class="datas">
+                <div class="campo">
+                    <label for="dataInicio">Data inicial</label>
+                    <input type="date" id="dataInicio" th:name="dataInicio" class="input-data" required>
+                </div>
+                <div class="campo">
+                    <label for="dataFim">Data final</label>
+                    <input type="date" id="dataFim" th:name="dataFim" class="input-data" required>
+                </div>
+            </div>
+            <button class="gerar" type="submit">GERAR RELATÓRIO</button>
+            <button class="fechar" type="button" onclick="cancelarPdf()">FECHAR JANELA</button>
+        </form>
+    </div>
+
+</div>

@@ -28,7 +28,7 @@ public class UsuarioRepository {
         query.setParameter("nome", usuario.getNome());
         query.setParameter("data_nascimento", usuario.getDataNascimento());
         query.setParameter("cpf", usuario.getCpf());
-        query.setParameter("papel", usuario.getRole());
+        query.setParameter("papel", usuario.getRole().getRole());
         query.setParameter("senha", usuario.getSenha());
         query.setParameter("foto", usuario.getFoto());
         query.setParameter("email", usuario.getEmail());

@@ -1,5 +1,6 @@
 package edu.sistema.sigedef.denuncias;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -152,5 +153,20 @@ public class DenunciaRepository {
        return denuncia; 
     }
 
+
+
+    public List<Denuncia> buscarPorPeriodo(
+        LocalDate dataInicio,
+        LocalDate dataFim) {
+
+    String sql = """
+        SELECT *
+        FROM denuncias
+        WHERE data_hora >= :inicio
+        AND data_hora < :fim
+        ORDER BY data_hora DESC""";
+
+    return em.createNativeQuery(sql, Denuncia.class).setParameter("inicio", dataInicio.atStartOfDay()).setParameter("fim", dataFim.plusDays(1).atStartOfDay()).getResultList();
+}
 
 }
