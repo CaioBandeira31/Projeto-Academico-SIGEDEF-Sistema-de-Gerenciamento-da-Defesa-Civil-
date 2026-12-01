@@ -11,16 +11,7 @@
     <title>Previsao de Tempo</title>
 </head>
 <body>
-    <div sec:authorize="hasRole('ANONYMOUS')">
-        <header th:replace="~{fragments/cabecalho :: cabecalho-usuario}"></header>
-    </div>
-    <div sec:authorize="hasRole('ADMIN')">
-        <header th:replace="~{fragments/cabecalho :: cabecalho-adm}"></header>
-    </div>
-    <div sec:authorize="hasRole('AGENT')">
-        <header th:replace="~{fragments/cabecalho :: cabecalho-agente}"></header>
-    </div>
-    
+    <header th:replace="~{fragments/cabecalho :: cabecalho-usuario}"></header>
     <main>
         <div class="caixa-principal">
             <h2 class="titulo-pagina">Previsao do Tempo</h2>

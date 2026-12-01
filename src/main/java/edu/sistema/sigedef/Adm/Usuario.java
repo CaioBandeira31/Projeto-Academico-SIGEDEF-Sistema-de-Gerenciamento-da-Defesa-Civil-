@@ -1,29 +1,17 @@
 package edu.sistema.sigedef.Adm;
 
 import java.time.LocalDate;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
-
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
-import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 
-// O SpringSecurity exige que a classe de usuario seja implementada da UserDetails
-// Consequentemente haverá métodos obrigatórios
 @Entity
 @Table(name="usuario")
-public class Usuario implements  UserDetails {
+public class Usuario {
 
-    @Id
+    @Id 
     private String matricula;
 
     @Column(name = "nome")
@@ -35,39 +23,24 @@ public class Usuario implements  UserDetails {
     @Column(unique = true, name = "cpf")
     private String cpf;
 
-    @Column(name = "papel")
-    @Enumerated(EnumType.STRING)
-    private  UsuarioRole role;
+    @Column(name = "adm")
+    private  boolean adm;
 
     @Column(name = "senha")
     private String senha;
 
-    @Lob
-    @Column(name="foto")
-    private byte[] foto;
-
-    @Column(name = "foto_mime_type")
-    private String fotoMimeType;
-
-    @Column(name = "email")
-    private String email;
-
-    @Column(name = "cargo")
-    private String cargo;
 
     protected Usuario (){
 
     }
 
-    public Usuario (String matricula, String nome, LocalDate dataNascimento, String cpf, UsuarioRole role, String senha, byte[] foto, String fotoMimeType){
+    public Usuario (String matricula, String nome, LocalDate dataNascimento, String cpf, boolean adm, String senha){
         this.matricula = matricula;
         this.nome = nome;
         this.dataNascimento = dataNascimento;
         this.cpf = cpf;
-        this.role = role;
+        this.adm = adm;
         this.senha = senha;
-        this.foto = foto;
-        this.fotoMimeType = fotoMimeType;
     }
 
     public void setMatricula(String matricula) {
@@ -98,35 +71,11 @@ public class Usuario implements  UserDetails {
         this.cpf = cpf;
     }
 
-    public void setRole(UsuarioRole role) {
-        this.role = role;
+    public void setAdm(boolean adm) {
+        this.adm = adm;
     }
-    public UsuarioRole getRole() {
-     return role;
-    }
-    public String getCargo() {
-      return cargo;
-    }
-    public String getEmail() {
-      return email;
-    }
-    public byte[] getFoto() {
-      return foto;
-    }
-    public String getFotoMimeType() {
-      return fotoMimeType;
-    }
-    public void setCargo(String cargo) {
-      this.cargo = cargo;
-    }
-    public void setEmail(String email) {
-      this.email = email;
-    }
-    public void setFoto(byte[] foto) {
-      this.foto = foto;
-    }
-    public void setFotoMimeType(String fotoMimeType) {
-      this.fotoMimeType = fotoMimeType;
+    public boolean getAdm() {
+        return adm;
     }
 
     public String getSenha() {
@@ -136,49 +85,5 @@ public class Usuario implements  UserDetails {
         this.senha = senha;
     }
     
-    // MÉTODOS DA IMPLEMENTAÇÃO
-
-    // ESSE MÉTODO QUE REALIZA OS PAPÉIS
-    @Override 
-    public Collection< ? extends GrantedAuthority> getAuthorities() {
-        if (this.role == UsuarioRole.ADMIN) {
-            return List.of(new SimpleGrantedAuthority("ROLE_ADMIN"));
-        } else if (this.role == UsuarioRole.AGENT) {
-            return List.of(new SimpleGrantedAuthority("ROLE_AGENT"));
-        } else {
-            return List.of(new SimpleGrantedAuthority("ROLE_ANONYMOUS"));
-        }
-    }
-    
-    @Override
-    public String getUsername() {
-        return matricula;
-    }
-
-    @Override
-    public String getPassword() {
-        return senha;
-    }
-
-    @Override 
-    public boolean isAccountNonExpired() {
-        return true;
-    }
-
-    @Override 
-    public boolean isAccountNonLocked() {
-        return true;
-    }
-
-    @Override
-    public boolean isCredentialsNonExpired() {
-        return true;
-    }
-
-    @Override 
-    public boolean isEnabled() {
-        return true;
-    }
-
 
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,13 +13,7 @@
 </head>
 <body>
     <div th:replace="~{fragments/formularios :: formulario-alerta}"></div>
-
-    <div sec:authorize="hasRole('AGENT')">
-        <header th:replace="~{fragments/cabecalho :: cabecalho-agente}"></header>
-    </div>
-    <div sec:authorize="hasRole('ADMIN')">
-        <header th:replace="~{fragments/cabecalho :: cabecalho-adm}"></header>
-    </div>
+    <header th:replace="~{fragments/cabecalho :: cabecalho-agente}"></header>
     
     <main>
         

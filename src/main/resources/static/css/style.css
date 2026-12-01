@@ -278,7 +278,6 @@ main{
 }.botao-cabecalho-perfil-dashboard:hover{
   border: solid 2px #f4f7fa;
   border-radius: 10px;
-  cursor: pointer;
 }
 
 /* ICONE */
