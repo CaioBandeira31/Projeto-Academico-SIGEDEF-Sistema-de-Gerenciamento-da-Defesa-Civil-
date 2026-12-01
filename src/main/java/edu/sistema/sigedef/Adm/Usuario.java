@@ -55,6 +55,7 @@ public class Usuario implements  UserDetails {
     @Column(name = "cargo")
     private String cargo;
 
+
     protected Usuario (){
 
     }
@@ -102,6 +103,8 @@ public class Usuario implements  UserDetails {
         this.role = role;
     }
     public UsuarioRole getRole() {
+        return role;
+    }
 
     public String getSenha() {
         return senha;
@@ -109,7 +112,32 @@ public class Usuario implements  UserDetails {
     public void setSenha(String senha) {
         this.senha = senha;
     }
-    
+    public String getEmail() {
+        return email;
+    }
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getCargo() {
+        return cargo;
+    }
+    public void setCargo(String cargo) {
+        this.cargo = cargo;
+    }
+    public void setFoto(byte[] foto) {
+        this.foto = foto;
+    }
+    public byte[] getFoto() {
+        return foto;
+    }
+
+    public void setFotoMimeType(String fotoMimeType) {
+        this.fotoMimeType = fotoMimeType;
+    }
+    public String getFotoMimeType() {
+        return fotoMimeType;
+    }
     // MÉTODOS DA IMPLEMENTAÇÃO
 
     // ESSE MÉTODO QUE REALIZA OS PAPÉIS

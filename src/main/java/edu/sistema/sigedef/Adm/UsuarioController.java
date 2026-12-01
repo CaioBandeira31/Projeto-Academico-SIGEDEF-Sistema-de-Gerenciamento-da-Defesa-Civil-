@@ -32,7 +32,7 @@ public class UsuarioController  {
     GeradorSenha geradorSenha;
 
     @PostMapping("cadastrar-usuario")
-    public String postMethodName(@RequestParam String nome, @RequestParam LocalDate dataNascimento, @RequestParam String cpf, @RequestParam("role") String role, @RequestParam MultipartFile foto, RedirectAttributes visao, @RequestParam String cargo ) throws IOException {
+    public String postMethodName(@RequestParam String nome, @RequestParam LocalDate dataNascimento, @RequestParam String cpf, @RequestParam("role") UsuarioRole role, @RequestParam MultipartFile foto, RedirectAttributes visao, @RequestParam String cargo ) throws IOException {
 
         String matricula = geradorMatricula.gerarMatricula();
         Usuario usuario = new Usuario();

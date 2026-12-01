@@ -13,6 +13,7 @@ public class GeradorMatricula {
     @Autowired 
     UsuarioRepository repoUsuario;
 
+
     public String gerarMatricula() {
         SecureRandom random = new SecureRandom();
         String matricula;

@@ -15,7 +15,7 @@
 </head>
 <body>
 
-  <div sec:authorize="hasRole('USER')">
+  <div  sec:authorize="hasRole('USER')">
         <header th:replace="~{fragments/cabecalho :: cabecalho-usuario}"></header>
     </div>
     <div sec:authorize="hasRole('ADMIN')">
