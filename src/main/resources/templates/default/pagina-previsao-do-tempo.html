@@ -11,7 +11,7 @@
     <title>Previsao de Tempo</title>
 </head>
 <body>
-    <div  sec:authorize="hasRole('USER')">
+    <div sec:authorize="hasRole('ANONYMOUS')">
         <header th:replace="~{fragments/cabecalho :: cabecalho-usuario}"></header>
     </div>
     <div sec:authorize="hasRole('ADMIN')">

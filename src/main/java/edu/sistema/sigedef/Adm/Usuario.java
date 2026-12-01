@@ -37,7 +37,7 @@ public class Usuario implements  UserDetails {
 
     @Column(name = "papel")
     @Enumerated(EnumType.STRING)
-    private  UsuarioRole role = UsuarioRole.USER;
+    private  UsuarioRole role;
 
     @Column(name = "senha")
     private String senha;
@@ -145,8 +145,10 @@ public class Usuario implements  UserDetails {
     public Collection< ? extends GrantedAuthority> getAuthorities() {
         if (this.role == UsuarioRole.ADMIN) {
             return List.of(new SimpleGrantedAuthority("ROLE_ADMIN"));
-        } else {
+        } else if (this.role == UsuarioRole.AGENT) {
             return List.of(new SimpleGrantedAuthority("ROLE_AGENT"));
+        } else {
+            return List.of(new SimpleGrantedAuthority("ROLE_ANONYMOUS"));
         }
     }
     
