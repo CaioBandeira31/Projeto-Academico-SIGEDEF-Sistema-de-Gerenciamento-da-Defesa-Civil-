@@ -26,7 +26,7 @@ public class WebSecurityConfig {
         authorize.requestMatchers("/alertas",  "/css/**", "/imagens/**" ,"/js/**").permitAll();
         authorize.requestMatchers("/novo-alerta",  "/css/**", "/imagens/**" ,"/js/**").permitAll();
         authorize.requestMatchers("/excluir-alertas",  "/css/**", "/imagens/**" ,"/js/**").permitAll();
-        authorize.anyRequest().permitAll();
+        authorize.anyRequest().authenticated();
       })
 
       .formLogin(form -> form.loginPage("/login").permitAll()
