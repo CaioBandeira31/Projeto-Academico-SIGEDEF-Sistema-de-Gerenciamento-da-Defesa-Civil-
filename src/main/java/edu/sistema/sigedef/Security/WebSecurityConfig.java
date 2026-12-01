@@ -16,10 +16,26 @@ public class WebSecurityConfig {
       return http.authorizeHttpRequests((authorize) -> {
         authorize.requestMatchers("/tel/**", "/css/**", "/imagens/**", "/js/**").permitAll();
         authorize.requestMatchers("/login", "/css/**", "/imagens/**").permitAll();
-        // authorize.requestMatchers("/dashboard", "/css/**", "/imagens/**" ,"/js/**").
+        authorize.requestMatchers("/", "/css/**", "/imagens/**").permitAll();
+        authorize.requestMatchers("/termos", "/css/**", "/imagens/**", "/js/**").permitAll();
+        authorize.requestMatchers("/denuncia", "/css/**", "/imagens/**", "/js/**").permitAll();
+        authorize.requestMatchers("/previsao-de-tempo", "/css/**", "/imagens/**", "/js/**").permitAll();
+        authorize.requestMatchers("/teste").permitAll();
+        authorize.requestMatchers("/dashboard", "/css/**", "/imagens/**" ,"/js/**").hasRole("ADMIN");
+        authorize.requestMatchers("/atualizando-cidade", "/css/**", "/imagens/**", "/js/**").hasRole("ADMIN");
+        authorize.requestMatchers("/alertas",  "/css/**", "/imagens/**" ,"/js/**").hasAnyRole("ADMIN", "AGENT");
+        authorize.requestMatchers("/novo-alerta",  "/css/**", "/imagens/**" ,"/js/**").hasAnyRole("ADMIN", "AGENT");
+        authorize.requestMatchers("/excluir-alertas",  "/css/**", "/imagens/**" ,"/js/**").hasAllRoles("ADMIN", "AGENT");
         authorize.anyRequest().authenticated();
       })
-      .formLogin(form -> form.loginPage("/login").permitAll())
+
+      .formLogin(form -> form.loginPage("/login").permitAll()
+      .defaultSuccessUrl("/", true))
+      .logout(logout -> logout
+      .logoutUrl("/logout")
+
+      )
+
       .build();
   } 
 

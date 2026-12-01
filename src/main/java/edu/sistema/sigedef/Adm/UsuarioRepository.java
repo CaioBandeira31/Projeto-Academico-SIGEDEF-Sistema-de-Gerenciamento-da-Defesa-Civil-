@@ -22,11 +22,12 @@ public class UsuarioRepository {
 
     @Transactional
     public void novoUsuario(Usuario usuario){
-        Query query = em.createNativeQuery("insert into alerta (nome, data_nascimento, CPF, adm, senha) values (:nome, :data_nascimento, :cpf, :adm, :senha)");
+        Query query = em.createNativeQuery("insert into usuario (matricula, nome, data_nascimento, CPF, papel, senha) values (:matricula, :nome, :data_nascimento, :cpf, :papel, :senha)");
+        query.setParameter("matricula", usuario.getMatricula());
         query.setParameter("nome", usuario.getNome());
         query.setParameter("data_nascimento", usuario.getDataNascimento());
-        query.setParameter("matricula_agente", usuario.getCpf());
-        query.setParameter("adm", usuario.getAdm());
+        query.setParameter("cpf", usuario.getCpf());
+        query.setParameter("papel", usuario.getRole());
         query.setParameter("senha", usuario.getSenha());
 
         query.executeUpdate();

@@ -3,12 +3,16 @@ package edu.sistema.sigedef.Adm;
 import java.time.LocalDate;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.List;
 
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
@@ -30,8 +34,9 @@ public class Usuario implements  UserDetails {
     @Column(unique = true, name = "cpf")
     private String cpf;
 
-    @Column(name = "adm")
-    private  boolean adm;
+    @Column(name = "papel")
+    @Enumerated(EnumType.STRING)
+    private  UsuarioRole role = UsuarioRole.USER;
 
     @Column(name = "senha")
     private String senha;
@@ -41,12 +46,12 @@ public class Usuario implements  UserDetails {
 
     }
 
-    public Usuario (String matricula, String nome, LocalDate dataNascimento, String cpf, boolean adm, String senha){
+    public Usuario (String matricula, String nome, LocalDate dataNascimento, String cpf, UsuarioRole role, String senha){
         this.matricula = matricula;
         this.nome = nome;
         this.dataNascimento = dataNascimento;
         this.cpf = cpf;
-        this.adm = adm;
+        this.role = role;
         this.senha = senha;
     }
 
@@ -78,11 +83,11 @@ public class Usuario implements  UserDetails {
         this.cpf = cpf;
     }
 
-    public void setAdm(boolean adm) {
-        this.adm = adm;
+    public void setRole(UsuarioRole role) {
+        this.role = role;
     }
-    public boolean getAdm() {
-        return adm;
+    public UsuarioRole getRole() {
+        return role;
     }
 
     public String getSenha() {
@@ -94,9 +99,14 @@ public class Usuario implements  UserDetails {
     
     // MÉTODOS DA IMPLEMENTAÇÃO
 
+    // ESSE MÉTODO QUE REALIZA OS PAPÉIS
     @Override 
     public Collection< ? extends GrantedAuthority> getAuthorities() {
-        return Collections.emptyList();
+        if (this.role == UsuarioRole.ADMIN) {
+            return List.of(new SimpleGrantedAuthority("ROLE_ADMIN"));
+        } else {
+            return List.of(new SimpleGrantedAuthority("ROLE_AGENT"));
+        }
     }
     
     @Override
