@@ -43,18 +43,21 @@ public String getMethodName() {
     return "default/termos.html";
 }
 
-@GetMapping("denuncia")
-public String paginaDenunci() {
+@GetMapping("nova-denuncia")
+public String novaDenuncia(Model container) {
+    container.addAttribute("paginaAtual", "novaDenuncia");
     return "default/formulario-denuncia.html";
 }
 
-@GetMapping("teste")
-public String testeEncodeSenha() {
-    String senha = passwordEncoder.encode("123").toString();
-    System.out.println(senha);
-    return "default/termos.html";
+@GetMapping("informacao-denuncia")
+public String informacoesDenuncia(Model container){
+    return"denuncia/pagina-pesquisa-denuncia.html";
 }
 
 
+@GetMapping("desenvolvimento")
+public String desenvolvimento() {
+    return "desenvolvimento/teste.html";
+}
 
 }

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/pagina-gestao-denuncias.css}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=account_circle,mail,call" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denuncias</title>
+</head>
+<body> 
+    <header th:replace="~{fragments/cabecalho :: cabecalho-agente}"></header>
+    <main class="caixa-principal-gesta-denuncias">
+        
+        <div class="caixa-das-divs">    
+            <h1 class="titulo-gestao-denuncias">Gestão de Denuncias Recebidas</h1>
+            <div class="caixa-dados">
+                <div class="caixa-valores-dados" >
+                    <h2 class="escrita-caixa-dados">Total de Denúncias</h2>
+                    <p class="valores-dados">[[${total}]]</p>
+                </div>
+                <div class="caixa-valores-dados" id="analise">
+                    <h2 class="escrita-caixa-dados">Em Análise</h2>
+                    <p class="valores-dados" id="azul">[[${analise}]]</p>
+                </div>
+                <div class="caixa-valores-dados" id="andamento">
+                    <h2 class="escrita-caixa-dados">Em Andamento</h2>
+                    <p class="valores-dados" id="laranja">[[${andamento}]]</p>
+                </div>
+                <div class="caixa-valores-dados" id="resolvidas">
+                    <h2 class="escrita-caixa-dados">Resolvidas</h2>
+                    <p class="valores-dados" id="verde">[[${resolvida}]]</p>
+                </div>
+            </div>
+                <form th:action="@{/gestao-denuncias}" th:method="get" class="caixa-filtro">
+                    <input class="input-filtro" type="text" th:name="protocolo" placeholder="Insira o protocolo da Denúncia...">
+
+                    <div class="caixa-data">
+                        <input class="input-filtro" type="date" th:name="dataInicio" value="2026-01-01">
+                        <p class="escrita-filtro">até</p>
+                        <input class="input-filtro" type="date" th:name="dataFim" value="2026-12-31">
+                    </div>
+
+                    <select class="input-filtro" th:name="situacao">
+                        <option value="" selected>Situação</option>
+                        <option value="Em análise">Em análise</option>
+                        <option value="Em andamento">Em andamento</option>
+                        <option value="Resolvida">Resolvida</option>
+                    </select>
+
+                    <select class="select-filtro" th:name="nivelRisco">
+                        <option value="" selected>Risco</option>
+                        <option value="Baixo">Baixo</option>
+                        <option value="Médio">Médio</option>
+                        <option value="Alto">Alto</option>
+                        <option value="Crítico">Crítico</option>
+                    </select>
+
+                    <select class="select-filtro" th:name="tipoOcorrencia">
+                        <option value="" selected>Tipo</option>
+                        <option value="Alagamento">Alagamento</option>
+                        <option value="Risco de Desabamento">Risco de Desabamento</option>
+                        <option value="Incêndio">Incêndio</option>
+                        <option value="Queda de Árvore">Queda de Árvore</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+
+                    <a th:href="@{/gestao-denuncias}"><button type="button" class="botao-pesquisa">Limpar</button></a>
+                    <button type="submit" class="botao-pesquisa">Pesquisar</button>
+
+                </form>
+                <div class="caixa-informacoes-denuncia">
+                <table class="tabela-dados-denuncias">
+                    <tr class="cabecalho-dados">
+                        <th class="celula-cabecalho">Protocolo</th>
+                        <th class="celula-cabecalho">Data/Hora</th>
+                        <th class="celula-cabecalho">Tipo de Ocorrencia</th>
+                        <th class="celula-cabecalho">Endereço</th>
+                        <th class="celula-cabecalho">Nível de Risco</th>
+                        <th class="celula-cabecalho">Situação</th>
+                        <th class="celula-cabecalho">Ações</th>
+                    </tr>
+                    <tr  th:each="d : ${denuncias}">
+                        <td class="celula-dados">
+                            <input type="number" hidden th:value="${d.id}">
+                            [[${d.protocolo}]]
+                        </td>
+                        <td class="celula-dados" th:text="${#temporals.format(d.data_hora, 'dd/MM/yyyy ''às'' HH:mm')}"></td>
+                        <td class="celula-dados">[[${d.tipo_ocorrencia}]]</td>
+                        <td class="celula-dados">[[${d.bairro}]]</td>
+                        <td class="celula-dados">[[${d.nivel_risco}]]</td>
+                        <td class="celula-dados">[[${d.situacao}]]</td>
+                        <td class="celula-dados"><a th:href="@{/denuncia/editar/{id}(id=${d.id})}" class="botao-detalhes">Detalhes</a></td>
+                    </tr>
+                </table>
+                <div class="caixa-carrosel">
+                    <button id="botao-pdf" class="botao-gerar-pdf">Gerar PDF</button>
+                    <div class="carrossel">
+                        <button class="botao-carrosel" id="botao-voltar-pagina"><</button>
+                        <button class="botao-carrosel">1</button>
+                        <button class="botao-carrosel" id="botao-avancar-pagina">></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/rodape :: rodape-padrao}"></footer>
+</body>
+</html>

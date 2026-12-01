@@ -28,23 +28,30 @@
         <div class="painel">
 
             <div class="barra">
-                <input type="text"
-                    class="pesquisa"
-                    placeholder=" Buscar usuário por nome, cargo ou e-mail...">
+                <form th:action="@{dashboard}" th:method="get">
+                    <input type="text" class="pesquisa" th:name="pesquisa" placeholder="Buscar usuário por matricula ou nome">
+                </form>
 
                 <button class="adicionar" onclick="novoUsuario()">ADICIONAR USUÁRIO</button>
             </div>
 
-            <div class="usuario">
+            <div class="usuario" th:each="u : ${usuarios}">
                 <div class="cara">
-                    <h3>Carlos Eduardo Silva
-                        <span class="administrador">ADMINISTRADOR</span>
-                    </h3>
-                    <p>Coordenador Geral de Defesa Civil • carlos.silva@itapetininga.sp.gov.br</p>
+                    <img th:src="@{/usuario/foto/{matricula}(matricula=${u.matricula})}" alt="Foto de perfil" class="foto-perfil">
+                    <div class="nome-role">
+                        <h3 th:text="${u.nome}" class="nome"></h3>
+                        <span th:if="${u.role == 'admin'}" class="administrador" >ADMINISTRADOR</span>
+                        <span th:unless ="${u.role == 'admin'}" class="agente" >AGENTE</span>
+                    </div>
+                    <div class="cargo-email">
+                        <p th:text="${u.cargo}"></p>
+                        <p>•</p>
+                        <p th:text="${u.email}"></p>
+                    </div>
                 </div>
                 <div class="botao">
-                    <button class="editar">EDITAR</button>
-                    <button class="excluir">EXCLUIR</button>
+                    <a href="" class="editar">EDITAR</a>
+                    <a th:href="@{excluir/usuario/{matricula}(matricula=${u.matricula})}" class="excluir">EXCLUIR</a>
                 </div>
             </div>
         </div>

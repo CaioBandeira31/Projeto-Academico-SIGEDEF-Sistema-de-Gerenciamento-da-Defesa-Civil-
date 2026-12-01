@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,7 @@
             <a th:href="@{/}" class="botao-cabecalho-usuario" th:classappend="${paginaAtual == '/' ? ' ativo' : ''}">Inicio</a>
             <a th:href="@{previsao-de-tempo}" class="botao-cabecalho-usuario" th:classappend="${paginaAtual == 'previsao' ? ' ativo' : ''}">Tempo</a>
             <a th:href="@{tel}" class="botao-cabecalho-usuario" th:classappend="${paginaAtual == 'tel' ? ' ativo' : ''}">SMS</a>
-            <a th:href="@{denuncia}" class="botao-cabecalho-usuario">Denuncia</a>
+            <a th:href="@{nova-denuncia}" class="botao-cabecalho-usuario" th:classappend="${paginaAtual == 'novaDenuncia' ? ' ativo' : ''}">Denuncia</a>
             <a th:href="@{login}" class="botao-cabecalho-usuario" th:classappend="${paginaAtual == 'login' ? ' ativo' : ''}">Login</a>
         </div> 
     </div>
@@ -29,7 +29,7 @@
         </div>
         <div class="cx-botoes-dashboard">
             <a th:href="@{alertas}" class="botao-dashboard" th:classappend="${paginaAtual == 'alertas' ? ' ativo' : ''}">Alertas</a>
-            <a href="" class="botao-dashboard">Denuncias</a>
+            <a th:href="@{/gestao-denuncias}" class="botao-dashboard" th:classappend="${paginaAtual == 'denuncias' ? ' ativo' : ''}">Denuncias</a>
         </div>
         <div class="cx-cabecalho-perfil-dashboard">
             <div class="linha-cabecalho-dashboard"></div>
@@ -54,8 +54,8 @@
         </div>
         <div class="cx-botoes-dashboard">
             <a th:href="@{alertas}" class="botao-dashboard" th:classappend="${paginaAtual == 'alertas' ? ' ativo' : ''}">Alertas</a>
-            <a href="" class="botao-dashboard">Denuncias</a>
-            <a th:href="@{dashboard}" class="botao-dashboard" th:classappend="${paginaAtual == 'dashboard' ? ' ativo' : ''}">Alertas</a>
+            <a th:href="@{/gestao-denuncias}" class="botao-dashboard" th:classappend="${paginaAtual == 'denuncias' ? ' ativo' : ''}">Denuncias</a>
+            <a th:href="@{dashboard}" class="botao-dashboard" th:classappend="${paginaAtual == 'dashboard' ? ' ativo' : ''}">Dashboard</a>
         </div>
         <div class="cx-cabecalho-perfil-dashboard">
             <div class="linha-cabecalho-dashboard"></div>

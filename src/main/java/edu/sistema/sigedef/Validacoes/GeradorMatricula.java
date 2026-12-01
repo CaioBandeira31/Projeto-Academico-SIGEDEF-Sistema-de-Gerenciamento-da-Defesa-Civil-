@@ -2,20 +2,34 @@ package edu.sistema.sigedef.Validacoes;
 
 import java.security.SecureRandom;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import edu.sistema.sigedef.Adm.UsuarioRepository;
+
+@Component 
 public class GeradorMatricula {
 
-    public String gerarMatricula(){
+    @Autowired 
+    UsuarioRepository repoUsuario;
+
+    public String gerarMatricula() {
         SecureRandom random = new SecureRandom();
-        String senha ="";
-        Integer caracSenha;
-        for(int i=1; i<=7; i++){
-            caracSenha = random.nextInt(10);
+        String matricula;
 
-            senha=senha+caracSenha.toString();
-        }
+        do {
 
+            StringBuilder resultado = new StringBuilder();
 
-    return senha.trim(); 
+            for (int i = 0; i < 7; i++) {
+                resultado.append(random.nextInt(10));
+            }
+
+            matricula = resultado.toString();
+
+        } while (repoUsuario.existeMatricula(matricula));
+
+        return matricula;
     }
 
 }

@@ -4,6 +4,7 @@ package edu.sistema.sigedef.Adm;
 
 import java.util.Optional;
 
+import java.util.List;
 
 import org.springframework.stereotype.Repository;
 
@@ -22,13 +23,17 @@ public class UsuarioRepository {
 
     @Transactional
     public void novoUsuario(Usuario usuario){
-        Query query = em.createNativeQuery("insert into usuario (matricula, nome, data_nascimento, CPF, papel, senha) values (:matricula, :nome, :data_nascimento, :cpf, :papel, :senha)");
+        Query query = em.createNativeQuery("insert into usuario (matricula, nome, data_nascimento, CPF, papel, senha, foto, foto_mime_type, email, cargo) values (:matricula, :nome, :data_nascimento, :cpf, :papel, :senha, :foto, :fotoMimeType, :email, :cargo)");
         query.setParameter("matricula", usuario.getMatricula());
         query.setParameter("nome", usuario.getNome());
         query.setParameter("data_nascimento", usuario.getDataNascimento());
         query.setParameter("cpf", usuario.getCpf());
         query.setParameter("papel", usuario.getRole());
         query.setParameter("senha", usuario.getSenha());
+        query.setParameter("foto", usuario.getFoto());
+        query.setParameter("email", usuario.getEmail());
+        query.setParameter("cargo", usuario.getCargo());
+        query.setParameter("fotoMimeType", usuario.getFotoMimeType());
 
         query.executeUpdate();
     }
@@ -54,4 +59,61 @@ public class UsuarioRepository {
             return Optional.empty();
         }
     }
+    @Transactional
+    public void atualizarFoto(String matricula, byte[] foto, String fotoMimeType) {
+
+        Query query = em.createNativeQuery( "UPDATE usuario SET foto = :foto, foto_mime_type = :tipo WHERE matricula = :matricula");
+        query.setParameter("foto", foto);
+        query.setParameter("tipo", fotoMimeType);
+        query.setParameter("matricula", matricula);
+        query.executeUpdate();
+    }
+
+    public boolean existeMatricula(String matricula) {
+
+        Query query = em.createNativeQuery(
+            "SELECT COUNT(*) FROM usuario WHERE matricula = :matricula"
+        );
+
+        query.setParameter("matricula", matricula);
+
+        Number quantidade = (Number) query.getSingleResult();
+
+    return quantidade.intValue() > 0;
+    }
+
+    public boolean existeCpf(String cpf) {
+        Query query = em.createNativeQuery(
+            "SELECT COUNT(*) FROM usuario WHERE CPF = :cpf"
+        );
+
+        query.setParameter("cpf", cpf);
+
+        Number quantidade = (Number) query.getSingleResult();
+
+    return quantidade.intValue() > 0;
+    }
+
+    public List<Usuario> listarUsuarios(){
+        Query query = em.createNativeQuery("select * from usuario", Usuario.class);
+        List<Usuario> usuarios =  query.getResultList();
+
+        return usuarios;
+    }
+
+    @Transactional
+    public  void excluirUm(String matricula){
+        Query query = em.createNativeQuery("delete from usuario where matricula = :matricula");
+        query.setParameter("matricula", matricula);
+        query.executeUpdate();
+    }
+
+
+    public List<Usuario> pesquisarUsuario(String pesquisa) {
+        Query query = em.createNativeQuery("SELECT * FROM usuario WHERE matricula LIKE :pesquisa OR nome LIKE :pesquisa", Usuario.class);
+        query.setParameter("pesquisa", "%" + pesquisa + "%");
+        List<Usuario> resultado = query.getResultList();
+    return resultado;
+    }
+
 }

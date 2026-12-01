@@ -14,6 +14,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 
 // O SpringSecurity exige que a classe de usuario seja implementada da UserDetails
@@ -22,7 +23,7 @@ import jakarta.persistence.Table;
 @Table(name="usuario")
 public class Usuario implements  UserDetails {
 
-    @Id 
+    @Id
     private String matricula;
 
     @Column(name = "nome")
@@ -41,18 +42,32 @@ public class Usuario implements  UserDetails {
     @Column(name = "senha")
     private String senha;
 
+    @Lob
+    @Column(name="foto")
+    private byte[] foto;
+
+    @Column(name = "foto_mime_type")
+    private String fotoMimeType;
+
+    @Column(name = "email")
+    private String email;
+
+    @Column(name = "cargo")
+    private String cargo;
 
     protected Usuario (){
 
     }
 
-    public Usuario (String matricula, String nome, LocalDate dataNascimento, String cpf, UsuarioRole role, String senha){
+    public Usuario (String matricula, String nome, LocalDate dataNascimento, String cpf, UsuarioRole role, String senha, byte[] foto, String fotoMimeType){
         this.matricula = matricula;
         this.nome = nome;
         this.dataNascimento = dataNascimento;
         this.cpf = cpf;
         this.role = role;
         this.senha = senha;
+        this.foto = foto;
+        this.fotoMimeType = fotoMimeType;
     }
 
     public void setMatricula(String matricula) {
@@ -87,8 +102,6 @@ public class Usuario implements  UserDetails {
         this.role = role;
     }
     public UsuarioRole getRole() {
-        return role;
-    }
 
     public String getSenha() {
         return senha;
