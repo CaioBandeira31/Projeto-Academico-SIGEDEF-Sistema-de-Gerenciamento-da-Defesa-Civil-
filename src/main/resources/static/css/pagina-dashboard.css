@@ -97,6 +97,20 @@
     align-self: center;
 }
 
+.select-cidade{
+
+    margin-top: 10px;
+    height: 40px;
+    width: 150px;
+    border-radius: 5px;
+    border: solid 1px #CBD5E1;
+    appearance: none;
+    text-align: center;
+    color: #0b2d4d;
+    font-weight: bold;
+
+}
+
 .cara{
     display: flex;
     align-items: center;

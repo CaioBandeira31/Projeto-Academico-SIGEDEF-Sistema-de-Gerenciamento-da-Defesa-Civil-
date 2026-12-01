@@ -56,8 +56,10 @@
             </div>
         </div>
         <div>
+            <h1 style="margin-top: 20px;">Cidade para Previsão de Tempo</h1>
             <form th:action="@{/atualizando-cidade}" th:method="post">
-                <select th:name="cidade">
+                <select th:name="cidade" class="select-cidade">
+                    <option value="" hidden disabled selected>Selecione</option>
                     <option value="244">São Paulo</option>
                     <option value="5250">Sorocaba</option>
                     <option value="339">Alambari</option>
@@ -65,7 +67,7 @@
                     <option value="5345">Tatui</option>
                     <option value="2580">Itapetininga</option>
                 </select>
-                <button type="submit">Selecionar</button>
+                <button type="submit" class="adicionar">Selecionar</button>
             </form>
         </div>
     </main>
