@@ -12,12 +12,12 @@ public class LoginController {
   public String login(/*Model model*/) {
     // model.addAttribute("paginaAtual", "login");
 
-    return "/auth/pagina-login.html";
+    return "auth/pagina-login.html";
   }
 
   @GetMapping("logout")
   public String logout() {
-      return "/auth/pagina-logout.html";
+      return "auth/pagina-logout.html";
   }
   
   
